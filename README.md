@@ -21,7 +21,7 @@ This is the cleanest approach. Everything (Chrome, ChromeDriver, Python) is bund
 ### Step 1 — Clone or download the project
 
 ```bash
-git clone <your-repo-url>
+git clone https://github.com/med-ghaith/carzone-crawler.git
 cd carzone-crawler
 ```
 
