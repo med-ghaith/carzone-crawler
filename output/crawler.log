@@ -1,0 +1,69 @@
+2026-03-10 19:55:46,823 [INFO] Output root: C:\Users\user\OneDrive\Bureau\carzone-crawler\output
+2026-03-10 19:55:46,829 [INFO] ============================================================
+2026-03-10 19:55:46,830 [INFO] CarZone Crawler starting - 2026-03-10T19:55:46.829462
+2026-03-10 19:55:46,830 [INFO] Target : 200 pages
+2026-03-10 19:55:46,835 [INFO] Output : C:\Users\user\OneDrive\Bureau\carzone-crawler\output\pages
+2026-03-10 19:55:46,835 [INFO] ============================================================
+2026-03-10 19:55:46,837 [INFO] No proxy configured - connecting directly.
+2026-03-10 19:55:46,838 [INFO] ChromeDriver: webdriver-manager (auto-download)
+2026-03-10 19:55:46,838 [INFO] ====== WebDriver manager ======
+2026-03-10 19:55:49,883 [INFO] Get LATEST chromedriver version for google-chrome
+2026-03-10 19:55:50,152 [INFO] Get LATEST chromedriver version for google-chrome
+2026-03-10 19:55:50,421 [INFO] Driver [C:\Users\user\.wdm\drivers\chromedriver\win64\145.0.7632.117\chromedriver-win32/chromedriver.exe] found in cache
+2026-03-10 19:55:52,406 [INFO] [1/200] https://www.carzone.ie/used-cars?page=1&sort=Content
+2026-03-10 19:55:52,407 [INFO]   Fetching (attempt 1): https://www.carzone.ie/used-cars?page=1&sort=Content
+2026-03-10 19:56:05,981 [INFO]   [OK] Saved -> page_0001.html  (609,551 bytes)
+2026-03-10 19:56:08,182 [INFO] [2/200] https://www.carzone.ie/used-cars?page=2&sort=Content
+2026-03-10 19:56:08,182 [INFO]   Fetching (attempt 1): https://www.carzone.ie/used-cars?page=2&sort=Content
+2026-03-10 19:56:24,457 [INFO]   [OK] Saved -> page_0002.html  (584,446 bytes)
+2026-03-10 19:56:27,601 [INFO] [3/200] https://www.carzone.ie/used-cars?page=3&sort=Content
+2026-03-10 19:56:27,602 [INFO]   Fetching (attempt 1): https://www.carzone.ie/used-cars?page=3&sort=Content
+2026-03-10 19:56:42,747 [INFO]   [OK] Saved -> page_0003.html  (583,918 bytes)
+2026-03-10 19:56:46,794 [INFO] [4/200] https://www.carzone.ie/used-cars?page=4&sort=Content
+2026-03-10 19:56:46,796 [INFO]   Fetching (attempt 1): https://www.carzone.ie/used-cars?page=4&sort=Content
+2026-03-10 19:57:11,882 [INFO]   [OK] Saved -> page_0004.html  (629,567 bytes)
+2026-03-10 19:57:15,918 [INFO] [5/200] https://www.carzone.ie/used-cars?page=5&sort=Content
+2026-03-10 19:57:15,929 [INFO]   Fetching (attempt 1): https://www.carzone.ie/used-cars?page=5&sort=Content
+2026-03-10 19:57:43,144 [INFO] Interrupted by user.
+2026-03-11 10:08:09,342 [INFO] Output root: C:\Users\user\OneDrive\Bureau\carzone-crawler\output
+2026-03-11 10:08:09,344 [INFO] ============================================================
+2026-03-11 10:08:09,345 [INFO] CarZone Crawler starting - 2026-03-11T10:08:09.344819
+2026-03-11 10:08:09,345 [INFO] Target : 200 pages
+2026-03-11 10:08:09,346 [INFO] Output : C:\Users\user\OneDrive\Bureau\carzone-crawler\output\pages
+2026-03-11 10:08:09,346 [INFO] ============================================================
+2026-03-11 10:08:09,346 [INFO] No proxy configured - connecting directly.
+2026-03-11 10:08:09,346 [INFO] ChromeDriver: webdriver-manager (auto-download)
+2026-03-11 10:08:09,347 [INFO] ====== WebDriver manager ======
+2026-03-11 10:08:10,744 [INFO] Get LATEST chromedriver version for google-chrome
+2026-03-11 10:08:11,084 [INFO] Get LATEST chromedriver version for google-chrome
+2026-03-11 10:08:11,388 [INFO] Get LATEST chromedriver version for google-chrome
+2026-03-11 10:08:12,339 [INFO] WebDriver version 145.0.7632.117 selected
+2026-03-11 10:08:12,346 [INFO] Modern chrome version https://storage.googleapis.com/chrome-for-testing-public/145.0.7632.117/win32/chromedriver-win32.zip
+2026-03-11 10:08:12,346 [INFO] About to download new driver from https://storage.googleapis.com/chrome-for-testing-public/145.0.7632.117/win32/chromedriver-win32.zip
+2026-03-11 10:08:12,644 [INFO] Driver downloading response is 200
+2026-03-11 10:08:21,937 [INFO] Get LATEST chromedriver version for google-chrome
+2026-03-11 10:08:22,377 [INFO] Driver has been saved in cache [C:\Users\user\.wdm\drivers\chromedriver\win64\145.0.7632.117]
+2026-03-11 10:10:32,638 [INFO] Output root: C:\Users\user\OneDrive\Bureau\carzone-crawler\output
+2026-03-11 10:10:32,640 [INFO] ============================================================
+2026-03-11 10:10:32,640 [INFO] CarZone Crawler starting - 2026-03-11T10:10:32.640944
+2026-03-11 10:10:32,640 [INFO] Target : 200 pages
+2026-03-11 10:10:32,641 [INFO] Output : C:\Users\user\OneDrive\Bureau\carzone-crawler\output\pages
+2026-03-11 10:10:32,641 [INFO] ============================================================
+2026-03-11 10:10:32,642 [INFO] No proxy configured - connecting directly.
+2026-03-11 10:10:32,642 [INFO] ChromeDriver: Selenium Manager (built-in)
+2026-03-11 10:10:38,260 [INFO] [1/200] https://www.carzone.ie/used-cars?page=1&sort=Content
+2026-03-11 10:10:38,260 [INFO]   Fetching (attempt 1): https://www.carzone.ie/used-cars?page=1&sort=Content
+2026-03-11 10:10:47,949 [INFO]   [OK] Saved -> page_0001.html  (655,669 bytes)
+2026-03-11 10:10:51,620 [INFO] [2/200] https://www.carzone.ie/used-cars?page=2&sort=Content
+2026-03-11 10:10:51,621 [INFO]   Fetching (attempt 1): https://www.carzone.ie/used-cars?page=2&sort=Content
+2026-03-11 10:10:58,100 [INFO]   [OK] Saved -> page_0002.html  (605,585 bytes)
+2026-03-11 10:11:01,364 [INFO] [3/200] https://www.carzone.ie/used-cars?page=3&sort=Content
+2026-03-11 10:11:01,364 [INFO]   Fetching (attempt 1): https://www.carzone.ie/used-cars?page=3&sort=Content
+2026-03-11 10:11:18,266 [INFO]   [OK] Saved -> page_0003.html  (624,406 bytes)
+2026-03-11 10:11:20,619 [INFO] [4/200] https://www.carzone.ie/used-cars?page=4&sort=Content
+2026-03-11 10:11:20,620 [INFO]   Fetching (attempt 1): https://www.carzone.ie/used-cars?page=4&sort=Content
+2026-03-11 10:11:29,890 [INFO]   [OK] Saved -> page_0004.html  (617,593 bytes)
+2026-03-11 10:11:34,696 [INFO] [5/200] https://www.carzone.ie/used-cars?page=5&sort=Content
+2026-03-11 10:11:34,698 [INFO]   Fetching (attempt 1): https://www.carzone.ie/used-cars?page=5&sort=Content
+2026-03-11 10:11:40,588 [INFO] Interrupted by user.
+2026-03-11 10:11:40,599 [WARNING] Retrying (Retry(total=2, connect=None, read=None, redirect=None, status=None)) after connection broken by 'ConnectionResetError(10054, 'Une connexion existante a dû être fermée par l’hôte distant', None, 10054, None)': /session/68b437d81e06a7fcfefed847adf97cb3
