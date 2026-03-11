@@ -1,5 +1,4 @@
 import os
-import sys
 import time
 import logging
 import argparse
@@ -16,87 +15,52 @@ from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.common.exceptions import TimeoutException, WebDriverException
 
-try:
-    from selenium.webdriver.chrome.service import Service as ChromeService
-    from webdriver_manager.chrome import ChromeDriverManager
-    _WDM_AVAILABLE = True
-except ImportError:
-    _WDM_AVAILABLE = False
 
 
-# ── Output directory (cross-platform) ─────────────────────────────────────────
-# Priority:
-#   1. OUTPUT_DIR env var  (absolute path you provide)
-#   2. /output             (Docker mounted volume — only if it exists)
-#   3. <project_root>/output  (local dev on Windows/macOS/Linux)
-
-def _resolve_output_root() -> Path:
-    env = os.environ.get("OUTPUT_DIR")
-    if env:
-        return Path(env)
-    if sys.platform != "win32" and Path("/output").exists():
-        return Path("/output")
-    # src/crawl.py  ->  project_root = parent of src/
-    script_dir = Path(__file__).resolve().parent
-    project_root = script_dir.parent if script_dir.name == "src" else script_dir
-    return project_root / "output"
-
-OUTPUT_ROOT = _resolve_output_root()
+OUTPUT_ROOT = Path(os.environ.get("OUTPUT_DIR", Path(__file__).resolve().parent.parent / "output"))
 OUTPUT_ROOT.mkdir(parents=True, exist_ok=True)
 
 
-# ── Logging ───────────────────────────────────────────────────────────────────
+#logging
 
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s [%(levelname)s] %(message)s",
     handlers=[
-        logging.StreamHandler(
-            stream=open(sys.stdout.fileno(), mode="w", encoding="utf-8", closefd=False)
-        ),
+        logging.StreamHandler(),
         logging.FileHandler(OUTPUT_ROOT / "crawler.log", encoding="utf-8"),
     ],
 )
 logger = logging.getLogger(__name__)
-logger.info(f"Output root: {OUTPUT_ROOT.resolve()}")
 
 
-# ── Config ────────────────────────────────────────────────────────────────────
+#config
 
 BASE_URL          = "https://www.carzone.ie/used-cars"
 SORT_PARAM        = "Content"
 OUTPUT_DIR        = OUTPUT_ROOT / "pages"
-MAX_PAGES         = 200
-PAGE_LOAD_TIMEOUT = 30
+MAX_PAGES         = int(os.environ.get("MAX_PAGES", 200))
+PAGE_LOAD_TIMEOUT = int(os.environ.get("PAGE_LOAD_TIMEOUT", 30))
 IMPLICIT_WAIT     = 10
 MIN_DELAY         = 2.0
 MAX_DELAY         = 5.0
 MAX_RETRIES       = 3
 RETRY_DELAY       = 8
 
+CHROMEDRIVER_PATH = "/usr/bin/chromedriver"   # installed by Dockerfile
 
-# ── ChromeDriver resolver ─────────────────────────────────────────────────────
+
+#chromeDriver
 
 def _get_chrome_service() -> Service:
-    explicit = os.environ.get("CHROMEDRIVER_PATH")
-    if explicit:
-        logger.info(f"ChromeDriver: CHROMEDRIVER_PATH={explicit}")
-        return Service(explicit)
-
-    linux_path = "/usr/bin/chromedriver"
-    if sys.platform != "win32" and os.path.isfile(linux_path):
-        logger.info(f"ChromeDriver: {linux_path}")
-        return Service(linux_path)
-
-    if _WDM_AVAILABLE:
-        logger.info("ChromeDriver: webdriver-manager (auto-download)")
-        return ChromeService(ChromeDriverManager().install())
-
-    logger.info("ChromeDriver: Selenium Manager (built-in)")
-    return Service()
+    """Use the system chromedriver installed by the Dockerfile."""
+    override = os.environ.get("CHROMEDRIVER_PATH")
+    path = override if override else CHROMEDRIVER_PATH
+    logger.info(f"ChromeDriver: {path}")
+    return Service(path)
 
 
-# ── Driver factory ────────────────────────────────────────────────────────────
+#Driver factory
 
 def build_driver(proxy: str | None = None) -> webdriver.Chrome:
     options = Options()
@@ -115,7 +79,7 @@ def build_driver(proxy: str | None = None) -> webdriver.Chrome:
     )
 
     if proxy:
-        logger.info(f"Using proxy: {proxy}")
+        logger.info(f"Proxy: {proxy}")
         options.add_argument(f"--proxy-server={proxy}")
     else:
         logger.info("No proxy configured - connecting directly.")
@@ -130,13 +94,13 @@ def build_driver(proxy: str | None = None) -> webdriver.Chrome:
     return driver
 
 
-# ── URL builder ───────────────────────────────────────────────────────────────
+# URL builder
 
 def build_page_url(page_number: int) -> str:
     return f"{BASE_URL}?{urlencode({'page': page_number, 'sort': SORT_PARAM})}"
 
 
-# ── Page fetcher ──────────────────────────────────────────────────────────────
+# page fetcher
 
 def fetch_page(driver: webdriver.Chrome, url: str) -> str | None:
     for attempt in range(1, MAX_RETRIES + 1):
@@ -164,7 +128,7 @@ def fetch_page(driver: webdriver.Chrome, url: str) -> str | None:
     return None
 
 
-# ── Save HTML ─────────────────────────────────────────────────────────────────
+# save HTML
 
 def save_html(html: str, page_number: int) -> Path:
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -184,7 +148,6 @@ def run_crawler(proxy: str | None, max_pages: int = MAX_PAGES) -> None:
     logger.info("=" * 60)
 
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-
     driver = build_driver(proxy)
     pages_saved = pages_failed = 0
 
@@ -222,18 +185,18 @@ def run_crawler(proxy: str | None, max_pages: int = MAX_PAGES) -> None:
         raise SystemExit(f"Crawler finished with {pages_failed} failed page(s).")
 
 
-# ── Entry point ───────────────────────────────────────────────────────────────
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="CarZone listing page crawler")
     parser.add_argument(
         "--proxy",
         default=os.environ.get("PROXY_URL"),
+        help="Proxy URL",
     )
     parser.add_argument(
         "--pages",
         type=int,
-        default=int(os.environ.get("MAX_PAGES", MAX_PAGES)),
+        default=MAX_PAGES,
         help=f"Pages to crawl (default: {MAX_PAGES})",
     )
     args = parser.parse_args()

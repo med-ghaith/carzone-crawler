@@ -1,8 +1,8 @@
 FROM python:3.12-slim
 
-# ------------------------------------------------------------------------------
+# -----------------------------------------------------------------------------
 # 1. System dependencies required by Chrome
-# ------------------------------------------------------------------------------
+# -----------------------------------------------------------------------------
 RUN apt-get update && apt-get install -y --no-install-recommends \
     wget \
     curl \
@@ -28,9 +28,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     xdg-utils \
     && rm -rf /var/lib/apt/lists/*
 
-# ------------------------------------------------------------------------------
-# 2. Install Google Chrome (stable)
-# ------------------------------------------------------------------------------
+# -----------------------------------------------------------------------------
+# 2. Install Google Chrome stable
+# -----------------------------------------------------------------------------
 RUN wget -q -O /tmp/google-chrome.deb \
         https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb \
     && apt-get update \
@@ -38,12 +38,11 @@ RUN wget -q -O /tmp/google-chrome.deb \
     && rm /tmp/google-chrome.deb \
     && rm -rf /var/lib/apt/lists/*
 
-# ------------------------------------------------------------------------------
-# 3. Install the matching ChromeDriver automatically
-#    Queries the Chrome-for-Testing JSON endpoint so the versions always align.
-# ------------------------------------------------------------------------------
+# -----------------------------------------------------------------------------
+# 3. Install ChromeDriver — version matched automatically to installed Chrome
+# -----------------------------------------------------------------------------
 RUN CHROME_MAJOR=$(google-chrome --version | grep -oP '\d+' | head -1) \
-    && echo "Detected Chrome major version: $CHROME_MAJOR" \
+    && echo "Chrome major version: $CHROME_MAJOR" \
     && DRIVER_URL=$(curl -sf \
         "https://googlechromelabs.github.io/chrome-for-testing/known-good-versions-with-downloads.json" \
         | python3 -c "
@@ -56,7 +55,7 @@ for dl in versions[-1]['downloads'].get('chromedriver', []):
         print(dl['url'])
         break
 ") \
-    && echo "Downloading ChromeDriver: $DRIVER_URL" \
+    && echo "ChromeDriver URL: $DRIVER_URL" \
     && wget -q -O /tmp/chromedriver.zip "$DRIVER_URL" \
     && unzip -q /tmp/chromedriver.zip -d /tmp/chromedriver_extracted \
     && find /tmp/chromedriver_extracted -name "chromedriver" -exec mv {} /usr/bin/chromedriver \; \
@@ -64,44 +63,40 @@ for dl in versions[-1]['downloads'].get('chromedriver', []):
     && rm -rf /tmp/chromedriver.zip /tmp/chromedriver_extracted \
     && chromedriver --version
 
-# ------------------------------------------------------------------------------
-# 4. Python dependencies (installed before copying source for layer caching)
-# ------------------------------------------------------------------------------
+# -----------------------------------------------------------------------------
+# 4. Python dependencies
+# -----------------------------------------------------------------------------
 WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-# ------------------------------------------------------------------------------
+# -----------------------------------------------------------------------------
 # 5. Application source
-# ------------------------------------------------------------------------------
+# -----------------------------------------------------------------------------
 COPY src/ ./src/
 
-# ------------------------------------------------------------------------------
-# 6. Output directory — bind-mount this from the host to retrieve HTML files
-#    e.g.  -v "$(pwd)/output:/output"
-# ------------------------------------------------------------------------------
+# -----------------------------------------------------------------------------
+# 6. Output directory — bind-mount from host to retrieve HTML files
+#    docker run -v $(pwd)/output:/output ...
+# -----------------------------------------------------------------------------
 RUN mkdir -p /output
 
-# ------------------------------------------------------------------------------
-# 7. Runtime environment variables (all overridable at docker run time via -e)
-# ------------------------------------------------------------------------------
-ENV BASE_URL="https://www.carzone.ie" \
-    OUTPUT_DIR="/output" \
+# -----------------------------------------------------------------------------
+# 7. Environment variables (all overridable at runtime with -e)
+# -----------------------------------------------------------------------------
+ENV OUTPUT_DIR="/output" \
     MAX_PAGES="200" \
     PAGE_LOAD_TIMEOUT="30" \
-    IMPLICIT_WAIT="10" \
-    DELAY_BETWEEN_REQUESTS="1.5" \
-    MAX_RETRIES="3" \
     PROXY_URL=""
 
-# ------------------------------------------------------------------------------
-# 8. Run as a non-root user for security
-# ------------------------------------------------------------------------------
-RUN useradd --create-home crawler
-RUN chown -R crawler:crawler /app /output
+# -----------------------------------------------------------------------------
+# 8. Non-root user for security
+# -----------------------------------------------------------------------------
+RUN useradd --create-home crawler \
+    && chown -R crawler:crawler /app /output
 USER crawler
 
-# ------------------------------------------------------------------------------
-# 9. Entrypoint — -u disables output buffering so logs appear in real time
-# ------------------------------------------------------------------------------
+# -----------------------------------------------------------------------------
+# 9. Entrypoint — -u for unbuffered real-time logs
+# -----------------------------------------------------------------------------
 CMD ["python", "-u", "src/crawler.py"]
